@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c4a">
+  <meta name="description" content="Offline-first multilingual electricity bill explainer for households in Pakistan.">
+  <title>Bijli Samajh | بجلی سمجھ</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">⚡</div>
+    <div><strong>Bijli Samajh</strong><small id="tagline">ہر زبان میں، ہر گھر کے لیے</small></div>
+    <span id="connection" class="status">● Offline-ready</span>
+  </header>
+
+  <main class="container">
+    <section class="welcome panel">
+      <p class="eyebrow" id="eyebrow">سادہ، آسان، آپ کی زبان میں</p>
+      <h1 id="heading">اپنا بجلی کا بل سمجھیں</h1>
+      <p id="subheading">اپنی زبان منتخب کریں، بل کی معلومات درج کریں، اور آسان وضاحت حاصل کریں۔</p>
+      <label for="language" id="language-label">اپنی زبان منتخب کریں</label>
+      <select id="language" aria-label="Choose language">
+        <option value="ps">پښتو — Pashto</option>
+        <option value="pa">ਪੰਜਾਬੀ — Punjabi (Gurmukhi)</option>
+        <option value="sd">سنڌي — Sindhi</option>
+        <option value="ur">اردو — Urdu</option>
+        <option value="ur-Latn">Roman Urdu</option>
+      </select>
+      <p class="tiny" id="language-note">نوٹ: پنجابی کا یہ ابتدائی ورژن گُرمکھی رسم الخط میں ہے۔ شاہ مکھی کی جانچ آئندہ مرحلے میں ہوگی۔</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div><p class="eyebrow" id="form-eyebrow">بل کی معلومات</p><h2 id="form-title">اپنے بل کی تفصیل درج کریں</h2></div>
+        <button id="sample-button" class="secondary" type="button">نمونہ بل بھریں</button>
+      </div>
+      <form id="bill-form">
+        <div class="fields">
+          <label><span id="current-label">اس ماہ کے یونٹس</span><input id="current-units" type="number" min="0" max="1000000" step="0.01" required value="180"></label>
+          <label><span id="previous-label">پچھلے ماہ کے یونٹس</span><input id="previous-units" type="number" min="0" max="1000000" step="0.01" required value="140"></label>
+          <label><span id="amount-label">کل بل (روپے)</span><input id="total-amount" type="number" min="0" max="100000000" step="0.01" required value="4850"></label>
+          <label><span id="due-label">آخری تاریخ (اختیاری)</span><input id="due-date" type="date"></label>
+        </div>
+        <div class="actions">
+          <button class="primary" id="explain-button" type="submit">میرا بل سمجھائیں</button>
+          <button class="secondary" id="clear-button" type="button">صاف کریں</button>
+        </div>
+      </form>
+      <p class="tiny" id="privacy-note">آپ کی بل کی معلومات اسی ڈیوائس پر رہتی ہیں۔ انہیں محفوظ کرنے یا شیئر کرنے کی ضرورت نہیں۔</p>
+    </section>
+
+    <section id="result" class="panel result" hidden aria-live="polite">
+      <div class="section-head"><div><p class="eyebrow" id="result-eyebrow">آپ کا نتیجہ</p><h2 id="result-title">بل کی آسان وضاحت</h2></div><span id="mode" class="mode">Offline</span></div>
+      <div class="stats">
+        <article><span id="stat-units-label">اس ماہ کے یونٹس</span><strong id="stat-units">—</strong></article>
+        <article><span id="stat-amount-label">کل رقم</span><strong id="stat-amount">—</strong></article>
+        <article><span id="stat-change-label">استعمال میں تبدیلی</span><strong id="stat-change">—</strong></article>
+      </div>
+      <pre id="explanation" class="explanation"></pre>
+      <div class="actions">
+        <button id="speak-button" class="secondary" type="button">🔊 وضاحت سنیں</button>
+        <button id="copy-button" class="secondary" type="button">کاپی کریں</button>
+      </div>
+      <p class="tiny" id="result-disclaimer">یہ معلوماتی وضاحت ہے، سرکاری بل یا ٹیرف کی تصدیق نہیں۔</p>
+    </section>
+
+    <section class="notice">
+      <strong id="known-limit-title">اہم بات</strong>
+      <p id="known-limit">یہ ڈیمو بل کی درج کردہ معلومات سمجھاتا ہے۔ یہ بل کی درستگی، بجلی چوری، غلط میٹر ریڈنگ یا سرکاری ٹیرف کی تصدیق نہیں کرتا۔</p>
+    </section>
+  </main>
+  <footer>Bijli Samajh · Built for inclusive access</footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>

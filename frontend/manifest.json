@@ -1,0 +1,10 @@
+{
+  "name": "Bijli Samajh",
+  "short_name": "Bijli Samajh",
+  "description": "Multilingual electricity bill explainer",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f7f5",
+  "theme_color": "#123c4a",
+  "icons": []
+}
